@@ -1,29 +1,22 @@
-**Fila de Espera: Notificação de Medicamentos**
+# Waitlist: Medication Availability Notification
 
-A ideia aqui é simples: quando o remédio não tem em estoque, o paciente entra numa fila de espera. Assim que o lote chega, o sistema dispara um aviso por SMS ou e-mail falando "Disponivel pra retirar". Sem drama, sem ficar voltando lá todo dia só pra checar.
+The idea is simple: when a medication is out of stock, the patient joins a waitlist. As soon as a new batch arrives, the system sends an SMS or email alert saying "Available for pickup." No hassle, no need to go back to the pharmacy every single day just to check.
 
+Beyond being a Spring Boot REST API, this project is also part of my hands-on lab to practice Design Patterns:
 
-Além de ser uma API REST em Spring Boot, esse projeto também faz parte do meu laboratório pra treinar padrões de projeto:
+* **Singleton:** Spring handles this out of the box. Every `@Service` and `@RestController` is instantiated once, avoiding unnecessary object creation and memory overhead.
+* **Strategy:** Each patient has their own preferred notification channel. Instead of bloating the code with conditionals, each notification method is isolated in its own class (`SmsNotificacao`, `EmailNotificacao`), implementing the same interface.
+* **Facade:** Instead of making the Controller handle saving to the database, checking stock, and triggering notifications all at once, the Facade encapsulates that complexity behind the scenes and keeps the API entry point clean.
 
-**Singleton** o Spring resolve sozinho. Todos os `@Service` e `@RestController` já nascem como instância única, sem criar objeto à toa e gastar memória.
+## Technologies Used
+* Java 17
+* Spring Boot 3 (Web, Data JPA)
+* H2 Database
 
-**Strategy** cada paciente tem sua preferência de como vai ser avisado. Em vez de inflar o código, separei cada jeito de notificar em uma classe própria (`SmsNotificacao`, `EmailNotificacao`), seguindo a mesma interface.
+## Running Locally
+1. Clone the repository.
+2. Open it in your IDE.
+3. Run the `FilaApplication` class.
+4. Send `POST` requests to `/api/entrar-fila/{medicamentoId}` with the patient's details and chosen notification type.
 
-**Facade** em vez do Controller lutar pra salvar no banco, checar estoque e disparar notificação ao mesmo tempo, o Facade vai absorver essa bagunça por dentro e deixa o caminho da entrada da API limpo.
-
-
- **Tecnologias Utilizadas**
-Java 17
-Spring Boot 3 (Web, Data JPA)
-Banco de Dados H2 
-
-
-**Testar localmente**
-1. Clonar o repositório.
-2. Abrir na sua IDE.
-3. Rodar a aplicação `FilaApplication`.
-4. Fazer requisições POST para `/api/entrar-fila/{medicamentoId}` informar os dados do paciente e o tipo de notificação que escolher.
-
-
--------
-Escolhi desenvolver esse projeto pra unir um problema real, que ja venho tentando aprimorar e aprofundar meu estudo prático em arquitetura e Design Patterns.
+I chose to build this project to bridge a real-world problem—which I have been continuously working to improve—with a deeper practical study of software architecture and Design Patterns.
